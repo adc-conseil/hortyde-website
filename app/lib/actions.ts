@@ -20,7 +20,7 @@ export type State = {
 
 export async function sendMail(
   prevState: State,
-  formData: FormData
+  formData: FormData,
 ): Promise<State> {
   const validateFields = contactFormSchema.safeParse({
     name: formData.get("name"),
@@ -109,7 +109,7 @@ ${formValues.content.replace(/\n/g, "<br>")}
         {
           dateStyle: "long",
           timeStyle: "short",
-        }
+        },
       )}</p>
     </footer>
   </div>
