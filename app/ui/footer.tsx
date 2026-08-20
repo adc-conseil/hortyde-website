@@ -24,7 +24,7 @@ const navLinks = [
 
 export function Footer() {
   return (
-    <div className="bg-black text-white mt-large">
+    <div className="bg-black text-white">
       <div className="max-w-7xl mx-auto py-large px-small grid gap-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
