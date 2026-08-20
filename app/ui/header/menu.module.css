@@ -1,0 +1,20 @@
+.menu {
+    color: #B57E10;
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    text-decoration: none;
+    font-size: 30px;
+}
+
+.menu::before {
+    content: "☰";
+}
+
+.menu.open::before {
+    content: "X";
+}
+
+nav.open {
+    display: block;
+}
