@@ -90,7 +90,7 @@ export function Footer() {
             </li>
             <li className="flex gap-2">
               <Globe size={16} className="mt-0.5 text-secondary shrink-0" />
-              www.hortydegroup.com
+              www.hortyde.com
             </li>
             <li className="flex gap-2">
               <MapPin size={16} className="mt-0.5 text-secondary shrink-0" />

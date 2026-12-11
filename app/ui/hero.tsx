@@ -31,12 +31,12 @@ export default function Hero() {
             <span className="text-white">Rêvez. Vivez. </span>
             <span className="italic text-secondary">Innovez.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg md:text-xl text-white/85 fade-up">
+          <p className="mt-xsmall max-w-2xl text-lg md:text-xl text-white/85 fade-up">
             Une entreprise pluridisciplinaire qui orchestre vos événements,
             votre communication, vos séjours et la valorisation du patrimoine
             ivoirien.
           </p>
-          <div className="mt-10 flex flex-wrap gap-4 fade-up">
+          <div className="mt-xsmall md:mt-small flex flex-wrap gap-4 fade-up">
             <LinkButton href="/contact">
               Parlons de votre projet <ArrowRight size={18} />
             </LinkButton>
