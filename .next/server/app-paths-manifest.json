@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/about/page": "app/about/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/multimedia/[slug]/page": "app/multimedia/[slug]/page.js",
+  "/multimedia/page": "app/multimedia/page.js",
+  "/page": "app/page.js",
+  "/poles/page": "app/poles/page.js",
+  "/site-plan/page": "app/site-plan/page.js"
+}

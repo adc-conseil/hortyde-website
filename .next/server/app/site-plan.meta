@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/site-plan/layout,_N_T_/site-plan/page,_N_T_/site-plan"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_index",
+    "/site-plan/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/b0f144d004908df3a75f4d151b8098191bf6614cfce0c951eddef0e2c8cdd9bd/$/site-plan",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/site-plan/page"
+    },
+    "isFallback": false
+  }
+}
