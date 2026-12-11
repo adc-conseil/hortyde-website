@@ -7,9 +7,9 @@ export default function TopHeader() {
       <div className="w-[90vw] max-w-300 md:w-[80vw] mx-auto p-small flex justify-between">
         <div className="flex gap-small items-center">
           <Image
-            src="logo-hortyde.svg"
-            width={100}
-            height={100}
+            src="/logo-hortyde-dec.webp"
+            width={120}
+            height={120}
             alt="company Logo"
             className="border-secondary border-r-2 pr-xsmall md:pr-large"
           />
@@ -25,12 +25,16 @@ export default function TopHeader() {
             <p>+225 27 22 59 68 34</p>
           </div>
           <div className="flex gap-xsmall">
+            <PhoneIcon className="size-4 text-secondary" />
+            <p>+225 21 50 00 06 83</p>
+          </div>
+          <div className="flex gap-xsmall">
             <SmartphoneIcon className="size-4 text-secondary" />
             <p>+225 05 46 82 07 07</p>
           </div>
           <div className="flex gap-xsmall">
             <SmartphoneIcon className="size-4 text-secondary" />
-            <p>+225 07 03 10 50 40</p>
+            <p>+225 01 53 67 97 93</p>
           </div>
         </div>
       </div>

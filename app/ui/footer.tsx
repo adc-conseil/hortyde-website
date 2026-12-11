@@ -1,6 +1,5 @@
 import {
   Mail,
-  Phone,
   MapPin,
   Globe,
   PhoneIcon,
@@ -14,11 +13,10 @@ const navLinks = [
   { name: "Accueil", href: "/" },
   { name: "Qui sommes nous ?", href: "/about" },
   {
-    name: "Nos Activités",
-    href: "/activites",
+    name: "Nos Pôles",
+    href: "/poles",
   },
   { name: "Multimédia", href: "/multimedia" },
-  { name: "Carrière", href: "/carriere" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -49,7 +47,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="uppercase !text-secondary mb-4">Liens Rapides</h4>
+          <h4 className="uppercase text-secondary! mb-4">Liens Rapides</h4>
           <ul className="space-y-2 text-sm text-white/80">
             {navLinks.map((l) => (
               <li key={l.name} className="flex">
@@ -66,7 +64,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="uppercase tracking-wider !text-secondary mb-4">
+          <h4 className="uppercase tracking-wider text-secondary! mb-4">
             Contacts
           </h4>
           <ul className="space-y-3 text-sm text-white/80">
@@ -74,6 +72,11 @@ export function Footer() {
               <PhoneIcon size={16} className="mt-0.5 text-secondary shrink-0" />
               +225 27 22 59 68 34
             </li>
+            <li className="flex gap-2">
+              <PhoneIcon size={16} className="mt-0.5 text-secondary shrink-0" />
+              +225 21 50 00 06 83
+            </li>
+
             <li className="flex gap-2">
               <SmartphoneIcon
                 size={16}

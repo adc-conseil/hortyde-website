@@ -19,7 +19,8 @@ export default function Hero() {
           loading="lazy"
           width={767}
           height={431}
-          className="w-full h-full object-cover animate-[fadeIn_1.5s_ease-in-out] hover:scale-110 transition-transform duration-700 ease-in-out cursor-pointer"
+          className="w-full h-full object-cover animate-[fadeIn_1.5s_ease-in-out] 
+          hover:scale-110 transition-transform duration-700 ease-in-out cursor-pointer"
         />
       </picture>
       <div className="absolute top-0 left-0 bg-primary/80 z-10 w-full h-full pointer-events-none"></div>
@@ -39,11 +40,14 @@ export default function Hero() {
             <LinkButton href="/contact">
               Parlons de votre projet <ArrowRight size={18} />
             </LinkButton>
-            <LinkButton href="/poles" variant="outline" className="!text-white">
+            <LinkButton href="/poles" variant="outline" className="text-white!">
               Découvrir nos pôles
             </LinkButton>
           </div>
-          <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/15 pt-10 fade-up">
+          <div
+            className="md:mt-large grid grid-cols-2 md:grid-cols-4 gap-6 border-t
+           border-white/15 md:pt-medium fade-up"
+          >
             {[
               { k: "04", v: "Pôles d'expertise" },
               { k: "100%", v: "Solutions intégrées" },
@@ -51,12 +55,10 @@ export default function Hero() {
               { k: "RVI", v: "Notre signature" },
             ].map((s) => (
               <div key={s.k}>
-                <h2 className="font-display text-3xl md:text-4xl !text-secondary">
+                <h2 className="font-display text-3xl md:text-4xl text-secondary!">
                   {s.k}
                 </h2>
-                <p className="mt-1 text-sm text-white uppercase tracking-wider">
-                  {s.v}
-                </p>
+                <p className="mt-1 text-sm text-white uppercase ">{s.v}</p>
               </div>
             ))}
           </div>

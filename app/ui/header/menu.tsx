@@ -9,22 +9,10 @@ const navlinks = [
   { name: "Accueil", href: "/" },
   { name: "Qui sommes nous ?", href: "/about" },
   {
-    name: "Nos Activités",
-    submenu: [
-      {
-        name: "Hortyde Event",
-        href: "/activites/hortyde-event",
-      },
-      {
-        name: "Hortyde Com",
-        href: "/activites/hortyde-com",
-      },
-      { name: "HORTYDE Log", href: "/activites/hortyde-log" },
-      { name: "HORTYDE Tour", href: "/activites/hortyde-tour" },
-    ],
+    name: "Nos Pôles",
+    href: "/poles",
   },
   { name: "Multimédia", href: "/multimedia" },
-  { name: "Carrière", href: "/carriere" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -36,10 +24,6 @@ export default function Menu() {
 
   function handleToggle() {
     setIsOpen(!isOpen);
-  }
-
-  function handleSubmenuToggle(linkName: string) {
-    setOpenSubmenu(openSubmenu === linkName ? null : linkName);
   }
 
   // Close submenu when clicking outside
@@ -78,121 +62,28 @@ export default function Menu() {
       >
         <ul className="flex flex-col md:flex-row md:justify-center">
           {navlinks.map((link) => {
-            const isActive = link.submenu
-              ? link.submenu.some((sublink) => pathname === sublink.href)
-              : pathname === link.href;
-
             return (
-              <li
-                key={link.name}
-                className="relative"
-                ref={link.submenu ? submenuRef : null}
-              >
-                {link.submenu ? (
-                  <>
-                    <button
-                      onClick={() => handleSubmenuToggle(link.name)}
-                      className={clsx(
-                        "w-full block p-small text-center border-b border-gray-400 hover:bg-secondary hover:text-black hover:font-semibold transition-colors duration-300 md:border-x md:border-b-0 md:px-medium",
-                        {
-                          "bg-secondary text-black font-semibold":
-                            isActive || openSubmenu === link.name,
-                          "text-white": !isActive && openSubmenu !== link.name,
-                        },
-                      )}
-                    >
-                      {link.name}
-                      <span
-                        className="ml-1 inline-block transition-transform duration-200"
-                        style={{
-                          transform:
-                            openSubmenu === link.name
-                              ? "rotate(180deg)"
-                              : "rotate(0deg)",
-                        }}
-                      >
-                        ▼
-                      </span>
-                    </button>
-
-                    {/* Submenu - Mobile */}
-                    <ul
-                      className={clsx(
-                        "md:hidden bg-gray-700 overflow-hidden transition-all duration-300",
-                        {
-                          "max-h-96": openSubmenu === link.name,
-                          "max-h-0": openSubmenu !== link.name,
-                        },
-                      )}
-                    >
-                      {link.submenu.map((sublink) => (
-                        <li key={sublink.name}>
-                          <Link
-                            href={sublink.href}
-                            onClick={() => setOpenSubmenu(null)}
-                            className={clsx(
-                              "block p-small pl-8 border-b border-gray-400 hover:bg-gray-400 transition-colors duration-300",
-                              {
-                                "bg-secondary text-black font-semibold":
-                                  pathname === sublink.href,
-                                "text-white": pathname !== sublink.href,
-                              },
-                            )}
-                          >
-                            {sublink.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Submenu - Desktop */}
-                    <ul
-                      className={clsx(
-                        "hidden md:block md:absolute md:top-full md:left-0 md:bg-primary md:shadow-lg md:min-w-max md:z-50 md:transition-all md:duration-300",
-                        {
-                          "md:opacity-100 md:visible":
-                            openSubmenu === link.name,
-                          "md:opacity-0 md:invisible":
-                            openSubmenu !== link.name,
-                        },
-                      )}
-                    >
-                      {link.submenu.map((sublink) => (
-                        <li key={sublink.name}>
-                          <Link
-                            href={sublink.href}
-                            onClick={() => setOpenSubmenu(null)}
-                            className={clsx(
-                              "block p-small px-medium whitespace-nowrap border-b border-gray-400 hover:bg-secondary hover:text-black hover:font-semibold transition-colors duration-300",
-                              {
-                                "bg-secondary text-black font-semibold":
-                                  pathname === sublink.href,
-                                "text-white": pathname !== sublink.href,
-                              },
-                            )}
-                          >
-                            {sublink.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : (
-                  // Regular links without submenu
-                  <Link
-                    href={link.href}
-                    className={clsx(
-                      "block p-small text-center border-b border-gray-400 hover:bg-secondary hover:text-black hover:font-semibold transition-colors duration-300 md:border-x md:border-b-0 md:px-medium",
-                      {
-                        "bg-secondary text-black font-semibold":
-                          pathname === link.href,
-                        "text-white": pathname !== link.href,
-                      },
-                    )}
-                  >
-                    {link.name}
-                  </Link>
-                )}
+              <li key={link.name} className="relative">
+                <Link
+                  href={link.href}
+                  className={clsx(
+                    "block p-small text-center border-b border-gray-400 hover:bg-secondary hover:text-black font-semibold transition-colors duration-300 md:border-x md:border-b-0 md:px-medium",
+                    {
+                      "text-black bg-secondary border-b-0":
+                        pathname === link.href ||
+                        (link.href === "/multimedia" &&
+                          pathname.startsWith("/multimedia/")),
+                      "text-white":
+                        pathname !== link.href &&
+                        !(
+                          link.href === "/multimedia" &&
+                          pathname.startsWith("/multimedia/")
+                        ),
+                    },
+                  )}
+                >
+                  {link.name}
+                </Link>
               </li>
             );
           })}

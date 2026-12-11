@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { LinkButton } from "../ui/link-button";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "À propos - HORTYDE GROUP",
@@ -14,12 +14,7 @@ export const metadata: Metadata = {
   },
 };
 
-const SECTORS = [
-  "Événementiel",
-  "Communication & Digital",
-  "Hospitalité",
-  "Tourisme",
-];
+const SECTORS = ["Événementiel", "Communication & Digital", "Tourisme"];
 
 const PILLARS = [
   {
@@ -67,14 +62,14 @@ export default function About() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-primary border border-t-gray-100/20">
-        <div className="mx-auto max-w-7xl px-small py-large md:py-massive">
+      <div className="bg-primary border border-t-gray-100/20">
+        <section className="mx-auto max-w-7xl px-small py-large md:py-massive">
           <span className="text-xs font-semibold uppercase text-secondary">
             À propos - HORTYDE GROUP
           </span>
-          <h1 className="mt-small max-w-3xl text-4xl md:text-6xl !text-white text-shadow">
-            L'excellence{" "}
-            <span className="!text-secondary">pluridisciplinaire</span> au
+          <h1 className="mt-small max-w-3xl text-4xl md:text-6xl text-white! text-shadow">
+            L'excellence
+            <span className="text-secondary!"> pluridisciplinaire</span> au
             service de vos ambitions.
           </h1>
           <p className="mt-small max-w-2xl text-lg leading-relaxed text-white">
@@ -97,68 +92,60 @@ export default function About() {
               </span>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* NOTRE HISTOIRE */}
-      <section className="bg-stone-50">
-        <div className="mx-auto max-w-7xl px-small py-large md:py-massive">
-          <div className="max-w-4xl mx-auto grid md:grid-cols-[220px_1fr] gap-10 md:gap-16">
-            <span
-              className="before:content-[''] before:inline-block before:w-8 before:h-0.5 before:bg-secondary 
+      <div className="bg-stone-50">
+        <section className="max-w-5xl mx-auto grid py-large  px-small md:py-massive md:grid-cols-[300px_1fr] gap-medium">
+          <div>
+            <h2 className="text-2xl">
+              <span
+                className="before:content-[''] before:inline-block before:w-8 before:h-0.5 before:bg-secondary 
            before:mr-xsmall uppercase font-semibold text-primary"
-            >
+              ></span>
               Notre histoire
-            </span>
-
-            <div className="max-w-2xl">
-              <h2 className="text-2xl md:text-3xl leading-snug">
-                <span className="text-secondary">HORTYDE GROUP</span> est né
-                d'un constat simple : trop de projets perdent leur souffle entre
-                l'idée et sa mise en œuvre.
-              </h2>
-              <p className="mt-small leading-relaxed">
-                Nous avons construit un groupe pluridisciplinaire capable de
-                porter une ambition de bout en bout - du positionnement de
-                marque à l'expérience vécue par le public, du brief stratégique
-                à la logistique du jour J. Cette approche intégrée nous permet
-                d'aligner chaque décision créative sur un objectif business
-                clair, et de garantir une cohérence totale, quel que soit le
-                nombre d'expertises mobilisées sur un même projet.
-              </p>
-              <p className="mt-small border-l-2 border-secondary pl-5 font-serif text-xl italic text-muted">
-                Nous ne vendons pas des prestations isolées. Nous construisons
-                des trajectoires.
-              </p>
+            </h2>
+            <div>
+              <Image
+                src="/logo-hortyde.svg"
+                width={400}
+                height={400}
+                alt="Siège social ADC CONSULTING"
+                className="object-cover rounded-md py-large"
+              />
             </div>
           </div>
-        </div>
-      </section>
+
+          <div>
+            <h2 className="text-2xl md:text-3xl leading-snug">
+              <span className="text-secondary">HORTYDE GROUP</span> est né d'un
+              constat simple : trop de projets perdent leur souffle entre l'idée
+              et sa mise en œuvre.
+            </h2>
+            <p className="mt-small leading-relaxed">
+              Nous avons construit un groupe pluridisciplinaire capable de
+              porter une ambition de bout en bout - du positionnement de marque
+              à l'expérience vécue par le public, du brief stratégique à la
+              logistique du jour J. Cette approche intégrée nous permet
+              d'aligner chaque décision créative sur un objectif business clair,
+              et de garantir une cohérence totale, quel que soit le nombre
+              d'expertises mobilisées sur un même projet.
+            </p>
+            <p className="mt-small border-l-2 border-secondary pl-5 font-serif text-xl italic text-muted">
+              Nous ne vendons pas des prestations isolées. Nous construisons des
+              trajectoires.
+            </p>
+          </div>
+        </section>
+      </div>
 
       {/* MISSION & VISION */}
       <div className="bg-white border-t border-stone-200">
-        <div
-          className="mx-auto max-w-7xl px-small py-large md:py-massive 
-        grid md:grid-cols-2 gap-14 md:gap-20"
+        <section
+          className="max-w-7xl mx-auto px-small py-large md:py-massive 
+        grid md:grid-cols-2 gap-massive"
         >
-          <div>
-            <span
-              className="before:content-[''] before:inline-block before:w-8 before:h-0.5 before:bg-secondary 
-           before:mr-xsmall uppercase font-semibold text-primary"
-            >
-              Mission
-            </span>
-            <h3 className="mt-small text-2xl leading-snug">
-              Apporter des solutions innovantes et efficaces qui contribuent au
-              développement, à la visibilité et à la performance de nos
-              partenaires.
-            </h3>
-            <p className="mt-xsmall text-muted leading-relaxed">
-              Concrètement, cela signifie des solutions taillées sur mesure,
-              pensées pour produire un impact mesurable - en visibilité, en
-              engagement, en résultats.
-            </p>
-          </div>
           <div>
             <span
               className="before:content-[''] before:inline-block before:w-8 before:h-0.5 before:bg-secondary 
@@ -166,21 +153,39 @@ export default function About() {
             >
               Vision
             </span>
-            <h3 className="mt-small text-2xl leading-snug">
+            <h3 className="mt-small text-2xl">
               Devenir un acteur de référence en Afrique dans l'événementiel, la
               communication et le marketing digital, l'hospitalité et le
               tourisme.
             </h3>
-            <p className="mt-xsmall text-muted leading-relaxed">
+            <p className="mt-xsmall text-muted">
               Nous voulons que le nom HORTYDE soit synonyme d'exigence et de
               créativité maîtrisée, bien au-delà d'Abidjan.
             </p>
           </div>
-        </div>
+          <div>
+            <span
+              className="before:content-[''] before:inline-block before:w-8 before:h-0.5 before:bg-secondary 
+           before:mr-xsmall uppercase font-semibold text-primary"
+            >
+              Mission
+            </span>
+            <h3 className="mt-small text-2xl">
+              Apporter des solutions innovantes et efficaces qui contribuent au
+              développement, à la visibilité et à la performance de nos
+              partenaires.
+            </h3>
+            <p className="mt-xsmall text-muted">
+              Concrètement, cela signifie des solutions taillées sur mesure,
+              pensées pour produire un impact mesurable - en visibilité, en
+              engagement, en résultats.
+            </p>
+          </div>
+        </section>
       </div>
 
       <div className="bg-secondary/10">
-        <section className="max-w-7xl mx-auto py-large md:py-massive px-small">
+        <section className="max-w-7xl mx-auto py-large px-small md:py-massive ">
           <div className="text-center mb-large">
             <p
               className="before:content-[''] before:inline-block before:w-8 before:h-0.5 before:bg-secondary
@@ -193,9 +198,9 @@ export default function About() {
             </h2>
           </div>
 
-          <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2">
+          <div className="mt-massive grid gap-x-small gap-y-massive sm:grid-cols-2">
             {PILLARS.map((p, i) => (
-              <div key={p.t} className="flex gap-5">
+              <div key={p.t} className="flex gap-xsmall">
                 <span className="font-serif text-2xl text-secondary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -230,7 +235,7 @@ export default function About() {
               key={v.letter}
               className="grid sm:grid-cols-3 gap-4 sm:gap-8 py-8 items-start"
             >
-              <h2 className="text-5xl !text-secondary">{v.letter}</h2>
+              <h2 className="text-5xl text-secondary!">{v.letter}</h2>
               <h3 className="text-lg">{v.word}</h3>
               <p className="text-stone-600 leading-relaxed max-w-xl">{v.d}</p>
             </div>
