@@ -1,0 +1,48 @@
+name: Build and Deploy to Plesk
+
+on:
+  push:
+    branches:
+      - main # Déclenche le build quand vous poussez sur 'main'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-size: 20
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js app
+        run: npm run build
+
+      - name: Prepare Deployment Artifacts
+        run: |
+          mkdir -p deploy-dist/.next
+
+          cp -r .next/standalone/. deploy-dist/
+          cp -r .next/static deploy-dist/.next/static
+          cp -r public deploy-dist/
+
+      - name: Deploy to Deploy Branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: deploy # Pousse les fichiers sur la branche 'deploy'
+          folder: deploy-dist
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Trigger Plesk Webhook
+        run: |
+          curl -X POST "${{ secrets.PLESK_WEBHOOK_URL }}"

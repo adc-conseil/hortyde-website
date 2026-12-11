@@ -105,7 +105,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} HORTYDE GROUP - Tous droits réservés.
           </p>
-          <p className="uppercase tracking-[0.2em]">
+          <p className="uppercase">
             Communiquer - Agir - Se fixer des objectifs - Être positif
           </p>
         </div>
