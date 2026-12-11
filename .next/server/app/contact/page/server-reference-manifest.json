@@ -1,6 +1,6 @@
 {
   "node": {
-    "606f96a9be4f0c137d9a15cb926db43321f99e2f8d": {
+    "6086cbf91dbdb5f5be8d8af32890fcc49fce2d0dd7": {
       "workers": {
         "app/contact/page": {
           "moduleId": 28120,
@@ -10,7 +10,7 @@
       "exportedName": "sendMail",
       "filename": "app/lib/actions.ts"
     },
-    "6037c8883cd07ebd870cdf5f1be1f1766c4b365007": {
+    "605b3ea4a58c4ada87bbc7fa44affb8fe2d3711aab": {
       "workers": {
         "app/contact/page": {
           "moduleId": 28120,
